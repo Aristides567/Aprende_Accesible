@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprende Accesible - Portal Educativo</title>
+    <style>
+        :root {
+            --primary-color: #226e03;
+            --secondary-color: #03440b;
+            --accent-color: #e74c3c;
+            --light-bg: #f8f9fa;
+            --dark-text: #000000;
+            --light-text: #ecf0f1;
+            --alert-color: #b54306;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: var(--dark-text);
+            background-color: white;
+        }
+        
+        header {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            padding: 1rem 0;
+            text-align: center;
+        }
+        
+        h1, h2, h3 {
+            text-align: center;
+        }
+        
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+        }
+        
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--secondary-color);
+            padding-bottom: 0.5rem;
+            display: inline-block;
+            margin: 2rem auto;
+        }
+        
+        nav {
+            background-color: var(--light-bg);
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            justify-content: center;
+            gap: 2rem;
+        }
+        
+        nav a {
+            color: var(--dark-text);
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+        
+        main {
+            padding: 0 2rem;
+            margin-bottom: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .notice {
+            background-color: #fff3e0;
+            color: var(--alert-color);
+            padding: 1rem;
+            border-left: 5px solid var(--alert-color);
+            margin: 2rem 0;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        .content-tabs {
+            margin: 3rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        .tablist {
+            display: flex;
+            border-bottom: 2px solid var(--secondary-color);
+            background-color: var(--light-bg);
+        }
+        
+        .tab {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            border-bottom: 3px solid transparent;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s;
+        }
+        
+        .tab[aria-selected="true"] {
+            border-bottom-color: var(--secondary-color);
+            background-color: white;
+            color: var(--primary-color);
+        }
+        
+        .tab:focus {
+            outline: 2px solid var(--secondary-color);
+            outline-offset: -2px;
+        }
+        
+        .tabpanel {
+            padding: 2rem;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-top: none;
+        }
+        
+        .tabpanel h3 {
+            color: var(--secondary-color);
+            margin-top: 0;
+        }
+        
+        .course-card {
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            transition: transform 0.3s;
+        }
+        
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        footer {
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            text-align: center;
+            padding: 1.5rem 0;
+            margin-top: 2rem;
+        }
+        
+        footer p {
+            margin: 0;
+        }
+        
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+            }
+            
+            .tablist {
+                flex-direction: column;
+            }
+            
+            .tab {
+                width: 100%;
+                text-align: left;
+                border-bottom: none;
+                border-left: 3px solid transparent;
+            }
+            
+            .tab[aria-selected="true"] {
+                border-bottom: none;
+                border-left-color: var(--secondary-color);
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Aprende Accesible</h1>
+    </header>
+    <!-- Navigationn: rol de navigation para identificar un grupo de enlaces de navegación-->
+    <nav role="navigation" aria-label="Menú principal">
+        <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#cursos">Cursos</a></li>
+            <li><a href="#recursos">Recursos</a></li>
+            <li><a href="#accesibilidad">Accesibilidad</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <!-- Alert: rol Alert para identificar un mensaje importante que debe ser anunciado inmediatamente -->
+        <div role="alert" class="notice" aria-live="assertive">
+            📢 ¡Nuevo curso disponible! "Introducción a la accesibilidad web" - Inscripciones abiertas
+        </div>
+
+        <section>
+            <h2 id="bienvenida-heading">Bienvenido a nuestro portal educativo</h2>
+            <p style="text-align: center;">Ofrecemos recursos educativos accesibles para todos los niveles de aprendizaje.</p>
+        </section>
+
+        <div class="content-tabs">
+            <h2>Explora nuestros contenidos</h2>
+            <!-- Tablist, Tab, Tabpanel: rol Tablist, Tab, Tabpanel para rear un widget de pestañas accesibles para teclado y lectores de pantalla -->
+            <div role="tablist" class="tablist" aria-label="Categorías de contenido">
+                <button role="tab" 
+                        aria-selected="true" 
+                        aria-controls="cursos-tab" 
+                        id="cursos"
+                        class="tab">
+                    Cursos Disponibles
+                </button>
+                <button role="tab" 
+                        aria-selected="false" 
+                        aria-controls="talleres-tab" 
+                        id="talleres"
+                        class="tab"
+                        tabindex="-1">
+                    Talleres Prácticos
+                </button>
+                <button role="tab" 
+                        aria-selected="false" 
+                        aria-controls="recursos-tab" 
+                        id="recursos"
+                        class="tab"
+                        tabindex="-1">
+                    Recursos Gratuitos
+                </button>
+            </div>
+            <div role="tabpanel" 
+                 id="cursos-tab" 
+                 class="tabpanel">
+                <h3>Nuestros Cursos</h3>
+                
+                <div class="course-card">
+                    <h4>Introducción a la Accesibilidad Web</h4>
+                    <p>Aprende los fundamentos de WCAG y cómo implementar prácticas accesibles en tus proyectos web.</p>
+                    <p><strong>Duración:</strong> 4 semanas | <strong>Nivel:</strong> Principiante</p>
+                </div>
+                
+                <div class="course-card">
+                    <h4>Diseño Inclusivo</h4>
+                    <p>Principios de diseño que consideran la diversidad de capacidades de los usuarios.</p>
+                    <p><strong>Duración:</strong> 6 semanas | <strong>Nivel:</strong> Intermedio</p>
+                </div>
+            </div>
+
+            <div role="tabpanel" 
+                 id="talleres-tab" 
+                 class="tabpanel"
+                 hidden>
+                <h3>Talleres Prácticos</h3>
+                
+                <div class="course-card">
+                    <h4>Taller de Lectores de Pantalla</h4>
+                    <p>Experiencia práctica usando NVDA y VoiceOver para entender cómo navegan los usuarios con discapacidad visual.</p>
+                    <p><strong>Fecha:</strong> 15 de noviembre | <strong>Duración:</strong> 3 horas</p>
+                </div>
+                
+                <div class="course-card">
+                    <h4>Pruebas de Accesibilidad</h4>
+                    <p>Aprende a evaluar sitios web usando herramientas automatizadas y manuales.</p>
+                    <p><strong>Fecha:</strong> 22 de noviembre | <strong>Duración:</strong> 4 horas</p>
+                </div>
+            </div>
+
+            <div role="tabpanel" 
+                 id="recursos-tab" 
+                 class="tabpanel"
+                 hidden>
+                <h3>Recursos Gratuitos</h3>
+                
+                <div class="course-card">
+                    <h4>Guía de Accesibilidad para Desarrolladores</h4>
+                    <p>PDF descargable con las pautas esenciales de WCAG 2.1 y ejemplos de implementación.</p>
+                </div>
+                
+                <div class="course-card">
+                    <h4>Plantilla HTML Accesible</h4>
+                    <p>Estructura base para comenzar proyectos web accesibles desde el primer día.</p>
+                </div>
+                
+                <div class="course-card">
+                    <h4>Lista de Verificación de Accesibilidad</h4>
+                    <p>Documento para evaluar tus proyectos durante el desarrollo.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>AprendeAccesible &copy; <span id="current-year">2023</span> - Educación sin barreras</p>
+        <p>Comprometidos con la inclusión digital</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+            
+            const tabs = document.querySelectorAll('[role="tab"]');
+            const tabPanels = document.querySelectorAll('[role="tabpanel"]');
+            
+            function activateTab(tab) {
+                const tablist = tab.parentNode;
+                
+                tablist.querySelectorAll('[role="tab"]').forEach(t => {
+                    t.setAttribute('aria-selected', 'false');
+                    t.setAttribute('tabindex', '-1');
+                });
+                
+                tab.setAttribute('aria-selected', 'true');
+                tab.removeAttribute('tabindex');
+                
+                tabPanels.forEach(panel => {
+                    panel.setAttribute('hidden', 'true');
+                });
+                
+                const panelId = tab.getAttribute('aria-controls');
+                document.getElementById(panelId).removeAttribute('hidden');
+            }
+            
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    activateTab(this);
+                });
+                
+                tab.addEventListener('keydown', function(e) {
+                    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+                        const direction = e.key === 'ArrowLeft' ? -1 : 1;
+                        const siblings = Array.from(this.parentNode.children);
+                        const currentIndex = siblings.indexOf(this);
+                        const newIndex = (currentIndex + direction + siblings.length) % siblings.length;
+                        
+                        siblings[newIndex].focus();
+                        activateTab(siblings[newIndex]);
+                    } else if (e.key === 'Home') {
+                        tabs[0].focus();
+                        activateTab(tabs[0]);
+                    } else if (e.key === 'End') {
+                        tabs[tabs.length - 1].focus();
+                        activateTab(tabs[tabs.length - 1]);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
